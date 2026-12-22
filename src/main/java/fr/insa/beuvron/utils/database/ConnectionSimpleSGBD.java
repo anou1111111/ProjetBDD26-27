@@ -45,8 +45,8 @@ public class ConnectionSimpleSGBD {
     public static SGBDPossibles SGBD = SGBDPossibles.H2FILE;
 
     // à modifier
-    public static String LOGIN_SUR_SERVEUR_M3 = "m3_fdebertranddeb01";
-    public static String PASS_SUR_SERVEUR_M3 = "donnez le votre";
+    public static String LOGIN_SUR_SERVEUR_M3 = "m3_aleonard01";
+    public static String PASS_SUR_SERVEUR_M3 = "5e873298";
 
     /**
      * ATTENTION : chaque appel à defautCon crée une nouvelle connection à la
