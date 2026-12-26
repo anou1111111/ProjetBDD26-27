@@ -18,10 +18,29 @@ along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
 
-/**
- *
- * @author Anais
- */
-public class Poste {
-    
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Poste implements equipement {
+    private int idPoste;
+    private String libelle;
+
+    public Poste(int idPoste, String libelle) {
+        this.idPoste = idPoste;
+        this.libelle = libelle;
+    }
+
+    public int getIdPoste() { return idPoste; }
+    public void setIdPoste(int idPoste) { this.idPoste = idPoste; }
+    public String getLibelle() { return libelle; }
+    public void setLibelle(String libelle) { this.libelle = libelle; }
+
+    private final List<Machine> machines = new ArrayList<>();
+
+    public void ajouter(Machine m) { machines.add(m); }
+    public List<Machine> getMachines() { return machines; }
+    @Override
+    public String getDesignation() { return libelle; }
 }

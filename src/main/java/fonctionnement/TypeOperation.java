@@ -18,10 +18,6 @@ along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
 
-/**
- *
- * @author Anais
- */
 public class TypeOperation {
     private int idType;
     private String libelle;
@@ -30,27 +26,11 @@ public class TypeOperation {
         this.idType = idType;
         this.libelle = libelle;
     }
-    
-    public TypeOperation(String libelle) {
-    this.idType = -1;
-    this.libelle = libelle;
-    }
 
-    public int getIdType() {
-        return idType;
-    }
+    public int getIdType() { return idType; }
+    public void setIdType(int idType) { this.idType = idType; }
+    public String getLibelle() { return libelle; }
+    public void setLibelle(String libelle) { this.libelle = libelle; }
 
-    public void setIdType(int idType) {
-        this.idType = idType;
-    }
-
-    public String getLibelle() {
-        return libelle;
-    }
-
-    public void setLibelle(String libelle) {
-        this.libelle = libelle;
-    }
-    
-    
+    public TypeOperation(String libelle) { this(-1, libelle); }
 }

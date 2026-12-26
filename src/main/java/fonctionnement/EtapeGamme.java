@@ -17,14 +17,11 @@ You should have received a copy of the GNU General Public License
 along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
-import java.math.BigDecimal;
 
-/**
- *
- * @author Anais
- */
-public class EtapeGamme 
-{
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class EtapeGamme {
     private int numOrdre;
     private int dureeMinutes;
 
@@ -33,30 +30,27 @@ public class EtapeGamme
         this.dureeMinutes = dureeMinutes;
     }
 
-    public int getNumOrdre() {
-        return numOrdre;
+    public int getNumOrdre() { return numOrdre; }
+    public void setNumOrdre(int numOrdre) { this.numOrdre = numOrdre; }
+    public int getDureeMinutes() { return dureeMinutes; }
+    public void setDureeMinutes(int dureeMinutes) { this.dureeMinutes = dureeMinutes; }
+
+    private Operation operation;
+    private Machine machine; // null si aucune machine prevue
+
+    public EtapeGamme(int numOrdre, int dureeMinutes, Operation operation, Machine machine) {
+        this(numOrdre, dureeMinutes);
+        this.operation = operation;
+        this.machine = machine;
     }
 
-    public void setNumOrdre(int numOrdre) {
-        this.numOrdre = numOrdre;
-    }
+    public Operation getOperation() { return operation; }
+    public Machine getMachine() { return machine; }
 
-    public int getDureeMinutes() {
-        return dureeMinutes;
+    /** cout = cout horaire x duree / 60 */
+    public BigDecimal cout() {
+        if (machine == null) return BigDecimal.ZERO;
+        return machine.getCoutHoraire().multiply(BigDecimal.valueOf(dureeMinutes))
+                .divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
     }
-
-    public void setDureeMinutes(int dureeMinutes) {
-        this.dureeMinutes = dureeMinutes;
-    }
-    
-    
-    
-    
-    public BigDecimal cout() 
-    {
-    
-    return ;
-    }
-
-
 }

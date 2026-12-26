@@ -17,15 +17,12 @@ You should have received a copy of the GNU General Public License
 along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author Anais
- */
-public class Machine {
+public class Machine implements equipement {
     private int idMachine;
     private String designation;
     private BigDecimal coutHoraire;
@@ -44,96 +41,28 @@ public class Machine {
         this.types = types;
     }
 
-    
     public Machine(String designation, BigDecimal coutHoraire) {
-        this.idMachine = -1;
-        this.designation = designation;
-        this.coutHoraire = coutHoraire;
-        this.disponible = true;
-        this.enPanne = false;
-        this.enUtilisation = false;
-        this.types = new ArrayList<>();
+        this(-1, designation, coutHoraire, true, false, false, new ArrayList<>());
     }
 
-
-    public int getIdMachine() {
-        return idMachine;
-    }
-
-    public void setIdMachine(int idMachine) {
-        this.idMachine = idMachine;
-    }
-
-    public String getDesignation() {
-        return designation;
-    }
-
-    public void setDesignation(String designation) {
-        this.designation = designation;
-    }
-
-    public BigDecimal getCoutHoraire() {
-        return coutHoraire;
-    }
-
-    public void setCoutHoraire(BigDecimal coutHoraire) {
-        this.coutHoraire = coutHoraire;
-    }
-
-    public boolean isDisponible() {
-        return disponible;
-    }
-
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
-    }
-
-    public boolean isEnPanne() {
-        return enPanne;
-    }
-
-    public void setEnPanne(boolean enPanne) {
-        this.enPanne = enPanne;
-    }
-
-    public boolean isEnUtilisation() {
-        return enUtilisation;
-    }
-
-    public void setEnUtilisation(boolean enUtilisation) {
-        this.enUtilisation = enUtilisation;
-    }
-    
-    
-    
-    public boolean estUtilisable()
-    {
-        if (disponible == false) 
-        {
-        return false;   
-        }
-        
-        if (enPanne == true) 
-        {
-        return false;   
-        }
-        
-        if (enUtilisation == true)
-        {
-        return false;   
-        }
-         // ou comme ca return disponible && !enPanne && !enUtilisation;
-        return true; 
-    }
-    
-    public void ajouterType(TypeOperation type) 
-    {
-        this.types.add(type);
-    }
-    
+    public int getIdMachine() { return idMachine; }
+    public void setIdMachine(int idMachine) { this.idMachine = idMachine; }
     @Override
-    public String toString() {
-        return idMachine + " : " + designation + " (" + coutHoraire + " €/h)";
-    }
-    
+    public String getDesignation() { return designation; }
+    public void setDesignation(String designation) { this.designation = designation; }
+    public BigDecimal getCoutHoraire() { return coutHoraire; }
+    public void setCoutHoraire(BigDecimal coutHoraire) { this.coutHoraire = coutHoraire; }
+    public boolean isDisponible() { return disponible; }
+    public void setDisponible(boolean disponible) { this.disponible = disponible; }
+    public boolean isEnPanne() { return enPanne; }
+    public void setEnPanne(boolean enPanne) { this.enPanne = enPanne; }
+    public boolean isEnUtilisation() { return enUtilisation; }
+    public void setEnUtilisation(boolean enUtilisation) { this.enUtilisation = enUtilisation; }
+
+    public boolean estUtilisable() { return disponible && !enPanne && !enUtilisation; }
+
+    public void ajouterType(TypeOperation type) { types.add(type); }
+
+    @Override
+    public String toString() { return idMachine + " : " + designation + " (" + coutHoraire + " euros/h)"; }
 }

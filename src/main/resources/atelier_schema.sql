@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS at_atelier (id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(80) NOT NULL, adresse VARCHAR(200));
+CREATE TABLE IF NOT EXISTS at_utilisateur (id INT AUTO_INCREMENT PRIMARY KEY, login VARCHAR(40) NOT NULL UNIQUE, nom VARCHAR(60), prenom VARCHAR(60), mdp VARCHAR(60) NOT NULL, admin BOOLEAN NOT NULL);
+CREATE TABLE IF NOT EXISTS at_produit (id INT AUTO_INCREMENT PRIMARY KEY, designation VARCHAR(100) NOT NULL);
+CREATE TABLE IF NOT EXISTS at_type_operation (id INT AUTO_INCREMENT PRIMARY KEY, libelle VARCHAR(80) NOT NULL);
+CREATE TABLE IF NOT EXISTS at_poste (id INT AUTO_INCREMENT PRIMARY KEY, libelle VARCHAR(80) NOT NULL);
+CREATE TABLE IF NOT EXISTS at_machine (id INT AUTO_INCREMENT PRIMARY KEY, designation VARCHAR(100) NOT NULL, coutHoraire DECIMAL(8,2) NOT NULL, disponible BOOLEAN NOT NULL, enPanne BOOLEAN NOT NULL, enUtilisation BOOLEAN NOT NULL, idPoste INT, FOREIGN KEY (idPoste) REFERENCES at_poste(id));
+CREATE TABLE IF NOT EXISTS at_operateur (id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(60) NOT NULL, prenom VARCHAR(60), adresse VARCHAR(200), email VARCHAR(100), tel VARCHAR(20), disponible BOOLEAN NOT NULL, present BOOLEAN NOT NULL);
+CREATE TABLE IF NOT EXISTS at_gamme (id INT AUTO_INCREMENT PRIMARY KEY, libelle VARCHAR(100) NOT NULL, idProduit INT NOT NULL, FOREIGN KEY (idProduit) REFERENCES at_produit(id));
+CREATE TABLE IF NOT EXISTS at_operation (id INT AUTO_INCREMENT PRIMARY KEY, designation VARCHAR(100) NOT NULL, idTypeOperation INT NOT NULL, FOREIGN KEY (idTypeOperation) REFERENCES at_type_operation(id));
+CREATE TABLE IF NOT EXISTS at_gamme_operation (id INT AUTO_INCREMENT PRIMARY KEY, idGamme INT NOT NULL, numOrdre INT NOT NULL, idOperation INT NOT NULL, dureeMinutes INT NOT NULL, idMachine INT, UNIQUE(idGamme,numOrdre), FOREIGN KEY (idGamme) REFERENCES at_gamme(id), FOREIGN KEY (idOperation) REFERENCES at_operation(id), FOREIGN KEY (idMachine) REFERENCES at_machine(id));
+CREATE TABLE IF NOT EXISTS at_machine_type_operation (id INT AUTO_INCREMENT PRIMARY KEY, idMachine INT NOT NULL, idTypeOperation INT NOT NULL, UNIQUE(idMachine,idTypeOperation), FOREIGN KEY (idMachine) REFERENCES at_machine(id), FOREIGN KEY (idTypeOperation) REFERENCES at_type_operation(id));
+CREATE TABLE IF NOT EXISTS at_operateur_type_operation (id INT AUTO_INCREMENT PRIMARY KEY, idOperateur INT NOT NULL, idTypeOperation INT NOT NULL, UNIQUE(idOperateur,idTypeOperation), FOREIGN KEY (idTypeOperation) REFERENCES at_type_operation(id), FOREIGN KEY (idOperateur) REFERENCES at_operateur(id));

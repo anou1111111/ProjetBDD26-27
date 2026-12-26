@@ -18,12 +18,7 @@ along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
 
-/**
- *
- * @author Anais
- */
 public class Operation {
-    
     private int idOperation;
     private String designation;
     private TypeOperation type;
@@ -34,33 +29,15 @@ public class Operation {
         this.type = type;
     }
 
-    
-    public Operation(String designation, TypeOperation type) {
-        this.idOperation = -1;
-        this.designation = designation;
-        this.type = type;
-    }
+    public int getIdOperation() { return idOperation; }
+    public void setIdOperation(int idOperation) { this.idOperation = idOperation; }
+    public String getDesignation() { return designation; }
+    public void setDesignation(String designation) { this.designation = designation; }
+    public TypeOperation getType() { return type; }
+    public void setType(TypeOperation type) { this.type = type; }
 
-    public int getIdOperation() {
-        return idOperation;
-    }
+    public Operation(String designation, TypeOperation type) { this(-1, designation, type); }
 
-    public void setIdOperation(int idOperation) {
-        this.idOperation = idOperation;
-    }
-
-    public String getDesignation() {
-        return designation;
-    }
-
-    public void setDesignation(String designation) {
-        this.designation = designation;
-    }
-    
     @Override
-    public String toString() 
-    {
-        return idOperation + " : " + designation + " (" + type.getLibelle() + ")";
-    }
-
+    public String toString() { return idOperation + " : " + designation + " (" + type.getLibelle() + ")"; }
 }

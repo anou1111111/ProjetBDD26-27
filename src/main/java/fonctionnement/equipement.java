@@ -18,10 +18,7 @@ along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
  */
 package fonctionnement;
 
-/**
- *
- * @author Anais
- */
-public class equipement {
-    
+/** Une machine ou un poste. */
+public interface equipement {
+    String getDesignation();
 }

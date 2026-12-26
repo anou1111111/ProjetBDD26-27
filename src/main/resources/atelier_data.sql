@@ -1,0 +1,18 @@
+INSERT INTO at_atelier(nom,adresse) VALUES ('Atelier INSA','Strasbourg');
+INSERT INTO at_utilisateur(login,nom,prenom,mdp,admin) VALUES ('admin','Admin','A','admin',TRUE);
+INSERT INTO at_utilisateur(login,nom,prenom,mdp,admin) VALUES ('user','User','U','user',FALSE);
+INSERT INTO at_produit(designation) VALUES ('Support moteur');
+INSERT INTO at_type_operation(libelle) VALUES ('Fraisage');
+INSERT INTO at_type_operation(libelle) VALUES ('Percage');
+INSERT INTO at_poste(libelle) VALUES ('Poste usinage A');
+INSERT INTO at_machine(designation,coutHoraire,disponible,enPanne,enUtilisation,idPoste) VALUES ('Fraiseuse F3',80,TRUE,FALSE,FALSE,1);
+INSERT INTO at_machine(designation,coutHoraire,disponible,enPanne,enUtilisation,idPoste) VALUES ('Perceuse P1',35,TRUE,FALSE,FALSE,1);
+INSERT INTO at_operateur(nom,prenom,disponible,present) VALUES ('Martin','Lea',TRUE,TRUE);
+INSERT INTO at_gamme(libelle,idProduit) VALUES ('Gamme support',1);
+INSERT INTO at_operation(designation,idTypeOperation) VALUES ('Surfacer',1);
+INSERT INTO at_operation(designation,idTypeOperation) VALUES ('Percer',2);
+INSERT INTO at_gamme_operation(idGamme,numOrdre,idOperation,dureeMinutes,idMachine) VALUES (1,1,1,30,1);
+INSERT INTO at_gamme_operation(idGamme,numOrdre,idOperation,dureeMinutes,idMachine) VALUES (1,2,2,12,2);
+INSERT INTO at_machine_type_operation(idMachine,idTypeOperation) VALUES (1,1);
+INSERT INTO at_machine_type_operation(idMachine,idTypeOperation) VALUES (2,2);
+INSERT INTO at_operateur_type_operation(idOperateur,idTypeOperation) VALUES (1,1);
