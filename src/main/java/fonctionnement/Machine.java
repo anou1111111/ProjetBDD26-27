@@ -1,68 +1,62 @@
-/*
-Copyright 2000- Francois de Bertrand de Beuvron
-
-This file is part of CoursBeuvron.
-
-CoursBeuvron is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-CoursBeuvron is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
- */
 package fonctionnement;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.math.RoundingMode;
+import java.util.*;
 
-public class Machine implements equipement {
-    private int idMachine;
-    private String designation;
+public class Machine extends equipement {
+    private int idMachine = -1;
     private BigDecimal coutHoraire;
-    private boolean disponible;
-    private boolean enPanne;
-    private boolean enUtilisation;
-    private List<TypeOperation> types;
-
-    public Machine(int idMachine, String designation, BigDecimal coutHoraire, boolean disponible, boolean enPanne, boolean enUtilisation, List<TypeOperation> types) {
-        this.idMachine = idMachine;
-        this.designation = designation;
-        this.coutHoraire = coutHoraire;
-        this.disponible = disponible;
-        this.enPanne = enPanne;
-        this.enUtilisation = enUtilisation;
-        this.types = types;
-    }
+    private float x, y; // position dans l'atelier
+    private boolean disponible = true, enPanne, enUtilisation;
+    private final List<TypeOperation> types = new ArrayList<>();
 
     public Machine(String designation, BigDecimal coutHoraire) {
-        this(-1, designation, coutHoraire, true, false, false, new ArrayList<>());
+        this("", designation, coutHoraire, 0, 0);
+    }
+
+    public Machine(String ref, String designation, BigDecimal coutHoraire, float x, float y) {
+        super(ref, designation);
+        this.coutHoraire = coutHoraire;
+        this.x = x;
+        this.y = y;
     }
 
     public int getIdMachine() { return idMachine; }
-    public void setIdMachine(int idMachine) { this.idMachine = idMachine; }
-    @Override
-    public String getDesignation() { return designation; }
-    public void setDesignation(String designation) { this.designation = designation; }
-    public BigDecimal getCoutHoraire() { return coutHoraire; }
-    public void setCoutHoraire(BigDecimal coutHoraire) { this.coutHoraire = coutHoraire; }
+    public void setIdMachine(int id) { this.idMachine = id; }
+    @Override public BigDecimal getCoutHoraire() { return coutHoraire; }
+    public float getX() { return x; }
+    public float getY() { return y; }
     public boolean isDisponible() { return disponible; }
-    public void setDisponible(boolean disponible) { this.disponible = disponible; }
+    public void setDisponible(boolean b) { disponible = b; }
     public boolean isEnPanne() { return enPanne; }
-    public void setEnPanne(boolean enPanne) { this.enPanne = enPanne; }
+    public void setEnPanne(boolean b) { enPanne = b; }
     public boolean isEnUtilisation() { return enUtilisation; }
-    public void setEnUtilisation(boolean enUtilisation) { this.enUtilisation = enUtilisation; }
+    public void setEnUtilisation(boolean b) { enUtilisation = b; }
+    public List<TypeOperation> getTypes() { return types; }
+    public void ajouterType(TypeOperation t) { types.add(t); }
 
-    public boolean estUtilisable() { return disponible && !enPanne && !enUtilisation; }
+    @Override public boolean estUtilisable() { return disponible && !enPanne && !enUtilisation; }
 
-    public void ajouterType(TypeOperation type) { types.add(type); }
+    public boolean peutRealiser(Operation o) { return types.contains(o.getType()); }
 
-    @Override
-    public String toString() { return idMachine + " : " + designation + " (" + coutHoraire + " euros/h)"; }
+    public double distance(Machine autre) { return Math.hypot(x - autre.x, y - autre.y); }
+
+    public void afficheMachine() { System.out.println(this); }
+
+    public void modifierMachine(String designation, BigDecimal cout, float x, float y) {
+        setDesignation(designation);
+        this.coutHoraire = cout;
+        this.x = x;
+        this.y = y;
+    }
+
+    public void supprimerMachine(Atelier a) {
+        a.getMachines().remove(this);
+        a.getPostes().forEach(p -> p.retirer(this));
+    }
+
+    @Override public String toString() {
+        return getRefEquipement() + " " + getDesignation() + " (" + coutHoraire + " euros/h, x=" + x + ", y=" + y + ")";
+    }
 }

@@ -1,46 +1,38 @@
-/*
-Copyright 2000- Francois de Bertrand de Beuvron
-
-This file is part of CoursBeuvron.
-
-CoursBeuvron is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-CoursBeuvron is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
- */
 package fonctionnement;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-public class Poste implements equipement {
+public class Poste extends equipement {
     private int idPoste;
-    private String libelle;
+    private final List<Machine> machines = new ArrayList<>();
 
     public Poste(int idPoste, String libelle) {
+        super("P" + idPoste, libelle);
         this.idPoste = idPoste;
-        this.libelle = libelle;
     }
 
     public int getIdPoste() { return idPoste; }
-    public void setIdPoste(int idPoste) { this.idPoste = idPoste; }
-    public String getLibelle() { return libelle; }
-    public void setLibelle(String libelle) { this.libelle = libelle; }
-
-    private final List<Machine> machines = new ArrayList<>();
-
-    public void ajouter(Machine m) { machines.add(m); }
     public List<Machine> getMachines() { return machines; }
-    @Override
-    public String getDesignation() { return libelle; }
+    public void ajouter(Machine m) { if (!machines.contains(m)) machines.add(m); }
+    public void retirer(Machine m) { machines.remove(m); }
+
+    /** Choix : toutes les machines du poste sont mobilisees. */
+    @Override public BigDecimal getCoutHoraire() {
+        return machines.stream().map(Machine::getCoutHoraire).reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @Override public boolean estUtilisable() {
+        return !machines.isEmpty() && machines.stream().allMatch(Machine::estUtilisable);
+    }
+
+    public void affichePoste() {
+        System.out.println(getRefEquipement() + " " + getDesignation());
+        machines.forEach(Machine::afficheMachine);
+    }
+
+    public void modifierPoste(Machine m, boolean ajout) { if (ajout) ajouter(m); else retirer(m); }
+
+    public void supprimerPoste(Atelier a) { machines.clear(); a.getPostes().remove(this); }
 }

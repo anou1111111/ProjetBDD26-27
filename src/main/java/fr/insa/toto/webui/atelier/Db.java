@@ -11,7 +11,7 @@ public class Db {
 
     // H2 renvoie les noms de colonnes en MAJUSCULES : on retablit l'ecriture utilisee dans le code
     private static final String[] NOMS = {"idProduit", "idPoste", "idGamme", "idOperation", "idMachine",
-        "idTypeOperation", "idOperateur", "coutHoraire", "enPanne", "enUtilisation", "numOrdre", "dureeMinutes"};
+        "idTypeOperation", "idOperateur", "idAtelier", "typeEvt", "coutHoraire", "enPanne", "enUtilisation", "numOrdre", "dureeMinutes"};
 
     private static String nom(String colonne) {
         for (String n : NOMS) if (n.equalsIgnoreCase(colonne)) return n;
@@ -30,6 +30,12 @@ public class Db {
             ResultSet r = s.executeQuery("SELECT COUNT(*) FROM at_atelier");
             r.next();
             if (r.getInt(1) == 0) script(s, "/atelier_data.sql");
+            for (String t : new String[]{"at_machine", "at_poste", "at_produit", "at_operateur"})
+                if (!colonnes(t).containsKey("idAtelier")) s.execute("ALTER TABLE " + t + " ADD COLUMN idAtelier INT DEFAULT 1");
+                if (!colonnes("at_machine").containsKey("x")) {
+                    s.execute("ALTER TABLE at_machine ADD COLUMN x REAL DEFAULT 0");
+                    s.execute("ALTER TABLE at_machine ADD COLUMN y REAL DEFAULT 0");
+                }
             pret = true;
         } catch (Exception e) { throw new RuntimeException(e.getMessage(), e); }
     }
@@ -48,6 +54,7 @@ public class Db {
     }
 
     public static List<Map<String, Object>> lire(String sql, Object... params) {
+        initialiser(); // les tables doivent exister avant la premiere lecture
         try (Connection c = ouvrir(); ResultSet r = preparer(c, sql, params).executeQuery()) {
             List<Map<String, Object>> lignes = new ArrayList<>();
             ResultSetMetaData m = r.getMetaData();
@@ -77,11 +84,11 @@ public class Db {
     }
 
     /** Transaction : tout reussit ou tout est annule. */
-    public static void creerPoste(String libelle, Collection<Object> machines) {
+    public static void creerPoste(int atelier, String libelle, Collection<Object> machines) {
         try (Connection c = ouvrir()) {
             c.setAutoCommit(false);
             try {
-                PreparedStatement p = preparer(c, "INSERT INTO at_poste(libelle) VALUES (?)", libelle);
+                PreparedStatement p = preparer(c, "INSERT INTO at_poste(libelle,idAtelier) VALUES (?,?)", libelle, atelier);
                 p.executeUpdate();
                 ResultSet cle = p.getGeneratedKeys();
                 cle.next();

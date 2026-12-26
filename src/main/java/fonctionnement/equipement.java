@@ -1,24 +1,24 @@
-/*
-Copyright 2000- Francois de Bertrand de Beuvron
-
-This file is part of CoursBeuvron.
-
-CoursBeuvron is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-CoursBeuvron is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with CoursBeuvron.  If not, see <http://www.gnu.org/licenses/>.
- */
 package fonctionnement;
 
-/** Une machine ou un poste. */
-public interface equipement {
-    String getDesignation();
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.*;
+
+/** Une machine ou un poste de travail. */
+public abstract class equipement {
+    private String refEquipement;
+    private String designation;
+
+    protected equipement(String refEquipement, String designation) {
+        this.refEquipement = refEquipement;
+        this.designation = designation;
+    }
+
+    public String getRefEquipement() { return refEquipement; }
+    public void setRefEquipement(String ref) { this.refEquipement = ref; }
+    public String getDesignation() { return designation; }
+    public void setDesignation(String designation) { this.designation = designation; }
+
+    public abstract BigDecimal getCoutHoraire();
+    public abstract boolean estUtilisable();
 }

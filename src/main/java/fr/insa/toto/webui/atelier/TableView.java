@@ -22,7 +22,7 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
     private String table;
     private Object id; // null = nouvel enregistrement
     private final Grid<Map<String, Object>> grille = new Grid<>();
-    private final TextField filtre = new TextField("Rechercher");
+    private final TextField filtre = new TextField("Rechercher…");
     private final Map<String, Supplier<Object>> saisies = new LinkedHashMap<>();
     private final Map<String, java.util.function.Consumer<Object>> affichages = new HashMap<>();
 
@@ -31,8 +31,10 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
         table = e.getRouteParameters().get("table").orElse("");
         if (!TABLES.contains(table)) { e.forwardTo(Requetes.class); return; }
         removeAll(); saisies.clear(); affichages.clear(); grille.removeAllColumns(); id = null; filtre.clear();
+        add(new com.vaadin.flow.component.html.H2(titre(table)));
         FormLayout form = new FormLayout();
         Db.colonnes("at_" + table).forEach((col, bool) -> {
+            if (col.equals("idAtelier")) return;
             if (col.equals("id")) { grille.addColumn(l -> l.get(col)).setHeader(col); return; }
             if (bool) {
                 Checkbox c = new Checkbox(col);
@@ -43,7 +45,7 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
             } else if (col.startsWith("id")) { // cle etrangere -> liste deroulante
                 String cible = col.equals("idTypeOperation") ? "type_operation" : col.substring(2).toLowerCase();
                 Map<Object, Object> noms = new LinkedHashMap<>();
-                for (var l : Db.lire("SELECT * FROM at_" + cible)) {
+                for (var l : Donnees.lignes(cible)) {
                     var v = new ArrayList<>(l.values());
                     noms.put(v.get(0), v.get(1));
                 }
@@ -66,10 +68,17 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
         filtre.addValueChangeListener(x -> charger());
         add(filtre, grille);
         if (Menu.admin()) {
-            add(form, new HorizontalLayout(new Button("Nouveau", x -> vider()), new Button("Enregistrer", x -> enregistrer()),
-                    new Button("Supprimer", x -> {
+            add(form, new HorizontalLayout(new Button("Nouveau", com.vaadin.flow.component.icon.VaadinIcon.PLUS.create(), x -> vider()), new Button("Enregistrer", com.vaadin.flow.component.icon.VaadinIcon.CHECK.create(), x -> enregistrer()),
+                    new Button("Supprimer", com.vaadin.flow.component.icon.VaadinIcon.TRASH.create(), x -> {
                         if (id != null) new ConfirmDialog("Confirmation", "Supprimer cette ligne ?", "Supprimer",
-                                y -> executer("DELETE FROM at_" + table + " WHERE id=?", id), "Annuler", y -> {}).open();
+                                y -> {
+                            if (table.equals("atelier") && (id.equals(1) || java.util.stream.Stream.of("machine", "poste", "produit", "operateur")
+                                    .anyMatch(t -> !Db.lire("SELECT id FROM at_" + t + " WHERE idAtelier=?", id).isEmpty()))) {
+                                Notification.show("Atelier principal ou non vide : suppression refusée");
+                                return;
+                            }
+                            executer("DELETE FROM at_" + table + " WHERE id=?", id);
+                        }, "Annuler", y -> {}).open();
                     })));
             grille.asSingleSelect().addValueChangeListener(x -> {
                 var l = x.getValue();
@@ -81,9 +90,22 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
         vider(); charger();
     }
 
+    private static String titre(String t) {
+        return switch (t) {
+            case "gamme_operation" -> "Étapes des gammes";
+            case "machine_type_operation" -> "Capacités des machines";
+            case "operateur_type_operation" -> "Compétences des opérateurs";
+            case "type_operation" -> "Types d'opérations";
+            case "operation" -> "Opérations";
+            case "operateur" -> "Opérateurs";
+            case "atelier" -> "Atelier";
+            default -> Character.toUpperCase(t.charAt(0)) + t.substring(1) + "s";
+        };
+    }
+
     private void charger() {
         String f = filtre.getValue().toLowerCase();
-        grille.setItems(Db.lire("SELECT * FROM at_" + table).stream()
+        grille.setItems(Donnees.lignes(table).stream()
                 .filter(l -> l.values().toString().toLowerCase().contains(f)).toList());
     }
 
@@ -92,6 +114,10 @@ public class TableView extends VerticalLayout implements BeforeEnterObserver {
     private void enregistrer() {
         List<Object> v = new ArrayList<>(saisies.values().stream().map(Supplier::get).toList());
         String cols = String.join(",", saisies.keySet());
+        if (id == null && Db.colonnes("at_" + table).containsKey("idAtelier")) {
+            cols += ",idAtelier";
+            v.add(Donnees.atelierCourant());
+        }
         if (id == null) executer("INSERT INTO at_" + table + "(" + cols + ") VALUES (" + "?,".repeat(v.size() - 1) + "?)", v.toArray());
         else { v.add(id); executer("UPDATE at_" + table + " SET " + cols.replace(",", "=?,") + "=? WHERE id=?", v.toArray()); }
     }
