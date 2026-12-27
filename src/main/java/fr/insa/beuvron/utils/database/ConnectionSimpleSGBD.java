@@ -42,7 +42,7 @@ public class ConnectionSimpleSGBD {
     /**
      * permet de selectionner le SGBD utilisé
      */
-    public static SGBDPossibles SGBD = SGBDPossibles.H2FILE;
+    public static SGBDPossibles SGBD = SGBDPossibles.MYSQL;
 
     // à modifier
     public static String LOGIN_SUR_SERVEUR_M3 = "m3_aleonard01";
