@@ -1,10 +1,8 @@
 package fonctionnement;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.*;
 
-/** Une machine ou un poste de travail. */
+
 public abstract class equipement 
 {
     private String refEquipement;
@@ -31,7 +29,8 @@ public abstract class equipement
         return designation; 
     }
     
-    public void setDesignation(String designation) { 
+    public void setDesignation(String designation) 
+    { 
         this.designation = designation; 
     }
 

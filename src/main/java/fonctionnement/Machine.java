@@ -102,10 +102,6 @@ public class Machine extends equipement
         return types.contains(o.getType()); 
     }
 
-    public double distance(Machine autre) { 
-        return Math.hypot(x - autre.x, y - autre.y); 
-    }
-
     public void afficheMachine() 
     { 
         System.out.println(this); 
@@ -122,7 +118,10 @@ public class Machine extends equipement
     public void supprimerMachine(Atelier a) 
     {
         a.getMachines().remove(this);
-        a.getPostes().forEach(p -> p.retirer(this));
+        for (Poste p : a.getPostes()) 
+        {
+            p.retirer(this);
+        }
     }
 
     @Override public String toString() 
