@@ -1,7 +1,6 @@
 package fonctionnement;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.*;
 
 public class Gamme {
@@ -9,12 +8,14 @@ public class Gamme {
     private String libelle;
     private final List<EtapeGamme> etapes = new ArrayList<>();
 
-    public Gamme(int idGamme, String libelle) {
+    public Gamme(int idGamme, String libelle) 
+    {
         this.idGamme = idGamme;
         this.libelle = libelle;
     }
 
-    public static Gamme creerGamme(Produit p, int id, String libelle) {
+    public static Gamme creerGamme(Produit p, int id, String libelle) 
+    {
         Gamme g = new Gamme(id, libelle);
         p.ajouterGamme(g);
         return g;

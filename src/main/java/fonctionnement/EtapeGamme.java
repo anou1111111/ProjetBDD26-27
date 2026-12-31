@@ -2,7 +2,7 @@ package fonctionnement;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.*;
+
 
 public class EtapeGamme {
     private int numOrdre;
@@ -10,18 +10,34 @@ public class EtapeGamme {
     private Operation operation;
     private equipement equipementPrevu; // machine ou poste, null si aucun
 
-    public EtapeGamme(int numOrdre, int dureeMinutes, Operation operation, equipement equipementPrevu) {
+    public EtapeGamme(int numOrdre, int dureeMinutes, Operation operation, equipement equipementPrevu) 
+    {
         this.numOrdre = numOrdre;
         this.dureeMinutes = dureeMinutes;
         this.operation = operation;
         this.equipementPrevu = equipementPrevu;
     }
 
-    public int getNumOrdre() { return numOrdre; }
-    public int getDureeMinutes() { return dureeMinutes; }
-    public void setDureeMinutes(int d) { dureeMinutes = d; }
-    public Operation getOperation() { return operation; }
-    public equipement getEquipement() { return equipementPrevu; }
+    public int getNumOrdre() 
+    { 
+        return numOrdre; 
+    }
+    public int getDureeMinutes() 
+    { 
+        return dureeMinutes; 
+    }
+    public void setDureeMinutes(int d) 
+    { 
+        dureeMinutes = d; 
+    }
+    public Operation getOperation() 
+    { 
+        return operation; 
+    }
+    public equipement getEquipement() 
+    { 
+        return equipementPrevu; 
+    }
 
     public BigDecimal cout() {
         if (equipementPrevu == null) return BigDecimal.ZERO;
