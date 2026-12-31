@@ -21,36 +21,92 @@ public class Gamme {
         return g;
     }
 
-    public void modifierGamme(String libelle) { this.libelle = libelle; }
-    public void supprimerGamme(Produit p) { p.retirerGamme(this); }
+    public void modifierGamme(String libelle) 
+    { 
+        this.libelle = libelle; 
+    }
+    public void supprimerGamme(Produit p) 
+    { 
+        p.retirerGamme(this); 
+    }
 
-    public void ajouterEtape(EtapeGamme e) {
+    public void ajouterEtape(EtapeGamme e) 
+    {
         etapes.add(e);
         etapes.sort(Comparator.comparingInt(EtapeGamme::getNumOrdre));
     }
 
-    public void retirerEtape(EtapeGamme e) { etapes.remove(e); }
-    public int getIdGamme() { return idGamme; }
-    public String getRefGamme() { return "G" + idGamme; }
-    public String getLibelle() { return libelle; }
-    public List<EtapeGamme> getEtapes() { return etapes; }
-
-    public List<equipement> getListeEquipements() {
-        return etapes.stream().map(EtapeGamme::getEquipement).filter(Objects::nonNull).distinct().toList();
+    public void retirerEtape(EtapeGamme e) 
+    { 
+        etapes.remove(e); 
+    }
+    
+    public int getIdGamme() 
+    { 
+        return idGamme; 
+    }
+    public String getRefGamme() 
+    { 
+        return "G" + idGamme; 
+    }
+    public String getLibelle() 
+    { 
+        return libelle; 
+    }
+    public List<EtapeGamme> getEtapes() 
+    { 
+        return etapes; 
     }
 
-    public void afficheGamme() {
+    
+    public List<equipement> getListeEquipements() 
+    {
+       List<equipement> liste = new ArrayList<>();
+        for (EtapeGamme e : etapes) 
+        {
+            equipement eq = e.getEquipement();
+            if (eq != null && !liste.contains(eq)) 
+            {
+                liste.add(eq);
+            }
+        }
+        return liste;
+    }
+
+    public void afficheGamme() 
+    {
         System.out.println(getRefGamme() + " " + libelle);
         getListeEquipements().forEach(e -> System.out.println("  " + e.getDesignation()));
     }
 
-    public BigDecimal calculerCout() {
-        return etapes.stream().map(EtapeGamme::cout).reduce(BigDecimal.ZERO, BigDecimal::add);
+    public BigDecimal calculerCout() 
+    {
+        BigDecimal total = BigDecimal.ZERO;
+        for (EtapeGamme e : etapes) 
+        {
+            total = total.add(e.cout());
+        }
+        return total;
     }
 
-    public int calculerDuree() { return etapes.stream().mapToInt(EtapeGamme::getDureeMinutes).sum(); }
+    public int calculerDuree() 
+    { 
+        int total = 0;
+        for (EtapeGamme e : etapes) 
+        {
+            total = total + e.getDureeMinutes();
+        }
+        return total; 
+    }
 
-    public float coutGamme() { return calculerCout().floatValue(); }
-    /** En heures. */
-    public float dureeGamme() { return calculerDuree() / 60f; }
+    public float coutGamme() 
+    { 
+        return calculerCout().floatValue(); 
+    }
+    
+    
+    public float dureeGamme() // converti en heures
+    { 
+        return calculerDuree() / 60f; 
+    }
 }
