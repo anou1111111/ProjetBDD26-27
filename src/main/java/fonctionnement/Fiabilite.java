@@ -1,19 +1,18 @@
 package fonctionnement;
-
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.*;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
 
-/** Etape 3 : fiabilite = temps de marche / temps d'ouverture (06h00 - 20h00). */
+
 public class Fiabilite {
-    private static final java.time.LocalTime OUVERTURE = java.time.LocalTime.of(6, 0);
-    private static final java.time.LocalTime FERMETURE = java.time.LocalTime.of(20, 0);
-    private static final java.time.format.DateTimeFormatter FORMAT =
-            java.time.format.DateTimeFormatter.ofPattern("ddMMyyyy HH:mm");
+    
+    private static final LocalTime OUVERTURE = LocalTime.of(6, 0);
+    private static final LocalTime FERMETURE = LocalTime.of(20, 0);
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("ddMMyyyy HH:mm");
 
-    /** Lignes du fichier : date heure machine A|D operateur cause. Resultat trie par fiabilite decroissante. */
-    public static LinkedHashMap<String, Double> calculer(List<String> lignes,
-            java.time.LocalDate debut, java.time.LocalDate fin) {
+    
+    public static LinkedHashMap<String, Double> calculer(List<String> lignes,java.time.LocalDate debut, java.time.LocalDate fin) 
+    {
         Map<String, java.time.LocalDateTime> arrets = new HashMap<>();
         Map<String, Long> pannes = new HashMap<>();
         for (String ligne : lignes) {

@@ -1,8 +1,6 @@
 package fonctionnement;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.*;
+
 
 public class Utilisateur {
     private int idUtilisateur;
